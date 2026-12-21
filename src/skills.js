@@ -2,6 +2,7 @@ export const SKILL_ALIASES = {
   JavaScript: ['javascript', 'js'],
   TypeScript: ['typescript', 'ts'],
   React: ['react', 'react.js', 'reactjs'],
+  'Next.js': ['next.js', 'nextjs'],
   'React Native': ['react native'],
   'Node.js': ['node.js', 'nodejs', 'node'],
   Express: ['express.js', 'express'],
@@ -27,6 +28,7 @@ export const SKILL_ALIASES = {
 
 export const ADJACENT_SKILLS = {
   React: ['JavaScript', 'TypeScript', 'HTML', 'CSS'],
+  'Next.js': ['React', 'JavaScript', 'TypeScript'],
   'React Native': ['React', 'JavaScript', 'TypeScript'],
   TypeScript: ['JavaScript'],
   GraphQL: ['REST APIs', 'Node.js', 'TypeScript'],
