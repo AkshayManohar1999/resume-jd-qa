@@ -1,0 +1,7 @@
+Alex Example
+Frontend Engineer
+
+Experience
+Built React applications in TypeScript for a synthetic retail dashboard.
+Wrote unit testing suites with Jest and shipped accessible HTML and CSS.
+Used Git and CI/CD pipelines for weekly releases.
