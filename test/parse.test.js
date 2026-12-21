@@ -24,3 +24,14 @@ test('parseDocument records headings and skills', () => {
 test('parseDocument rejects empty input', () => {
   assert.throws(() => parseDocument('   ', 'resume'), /non-empty string/);
 });
+
+test('extractSkills recognises Next.js but not bare next', () => {
+  assert.deepEqual(
+    extractSkills('Next.js and React').map((entry) => entry.skill).sort(),
+    ['Next.js', 'React']
+  );
+  assert.deepEqual(
+    extractSkills('Next steps with React').map((entry) => entry.skill),
+    ['React']
+  );
+});
