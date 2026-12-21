@@ -1,0 +1,40 @@
+export const SKILL_ALIASES = {
+  JavaScript: ['javascript', 'js'],
+  TypeScript: ['typescript', 'ts'],
+  React: ['react', 'react.js', 'reactjs'],
+  'React Native': ['react native'],
+  'Node.js': ['node.js', 'nodejs', 'node'],
+  Express: ['express.js', 'express'],
+  Python: ['python'],
+  Java: ['java'],
+  'C#': ['c#', 'csharp'],
+  '.NET': ['asp.net', '.net', 'dotnet'],
+  SQL: ['sql'],
+  PostgreSQL: ['postgresql', 'postgres'],
+  GraphQL: ['graphql'],
+  'REST APIs': ['rest apis', 'rest api', 'restful apis', 'restful api'],
+  AWS: ['amazon web services', 'aws'],
+  Docker: ['docker'],
+  Kubernetes: ['kubernetes', 'k8s'],
+  'CI/CD': ['ci/cd', 'continuous integration', 'continuous delivery'],
+  Testing: ['unit testing', 'integration testing', 'jest', 'vitest'],
+  Accessibility: ['accessibility', 'wcag', 'a11y'],
+  FHIR: ['fhir'],
+  HTML: ['html5', 'html'],
+  CSS: ['css3', 'css'],
+  Git: ['git']
+};
+
+export const ADJACENT_SKILLS = {
+  React: ['JavaScript', 'TypeScript', 'HTML', 'CSS'],
+  'React Native': ['React', 'JavaScript', 'TypeScript'],
+  TypeScript: ['JavaScript'],
+  GraphQL: ['REST APIs', 'Node.js', 'TypeScript'],
+  Kubernetes: ['Docker', 'CI/CD', 'AWS'],
+  PostgreSQL: ['SQL'],
+  Express: ['Node.js', 'JavaScript', 'TypeScript'],
+  FHIR: ['REST APIs', 'JavaScript', 'TypeScript'],
+  Accessibility: ['HTML', 'CSS', 'React'],
+  'CI/CD': ['Git', 'Docker', 'Testing'],
+  Testing: ['JavaScript', 'TypeScript']
+};
