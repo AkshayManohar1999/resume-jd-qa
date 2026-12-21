@@ -37,6 +37,24 @@ Gaps:
 1. GraphQL — GraphQL is preferred and mentioned 1 time in the job description. No adjacent skill from the dictionary was found. Add evidence only where the experience is real; otherwise treat this as a learning target.
 ```
 
+### Second example: a missing preferred skill
+
+This synthetic resume mentions Python, while the job description requires Python and lists Docker as preferred.
+
+```bash
+node src/cli.js --resume examples/resume-preferred-gap.txt --jd examples/jd-preferred-gap.txt
+```
+
+```text
+Score: 80
+Coverage: 50%
+Matched: Python
+Gaps:
+1. Docker — Docker is preferred and mentioned 1 time in the job description. No adjacent skill from the dictionary was found. Add evidence only where the experience is real; otherwise treat this as a learning target.
+```
+
+The resume names one of the two skills (50% coverage). The gap singles out Docker as preferred, not required.
+
 ## Library
 
 ```js

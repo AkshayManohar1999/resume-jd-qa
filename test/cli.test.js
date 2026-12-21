@@ -34,6 +34,18 @@ test('cli prints score, matched skills, and ranked gaps for the examples', async
   assert.match(result.stdout, /1\. GraphQL/);
 });
 
+test('cli prints the score, coverage, and preferred gap shown in the second example', async () => {
+  const result = await run([
+    '--resume', path.join(root, 'examples', 'resume-preferred-gap.txt'),
+    '--jd', path.join(root, 'examples', 'jd-preferred-gap.txt')
+  ]);
+  assert.equal(result.code, 0);
+  assert.match(result.stdout, /^Score: 80$/m);
+  assert.match(result.stdout, /^Coverage: 50%$/m);
+  assert.match(result.stdout, /^Matched: Python$/m);
+  assert.match(result.stdout, /^1\. Docker — Docker is preferred and mentioned 1 time in the job description\./m);
+});
+
 test('cli exits 2 when arguments are missing', async () => {
   const result = await run([]);
   assert.equal(result.code, 2);
