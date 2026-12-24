@@ -29,7 +29,7 @@ function parseArgs(argv) {
       args.jd = argv[i + 1];
       i += 1;
     } else {
-      throw new Error('Unknown argument: ' + arg);
+      return { error: 'Unknown argument: ' + arg };
     }
   }
   return args;
@@ -46,7 +46,10 @@ async function readLimited(path, label) {
 
 const args = parseArgs(process.argv.slice(2));
 
-if (args.resume === undefined || args.jd === undefined) {
+if (args.error) {
+  console.error(args.error);
+  process.exitCode = 2;
+} else if (args.resume === undefined || args.jd === undefined) {
   console.error(
     'Usage: resume-jd-qa --resume examples/resume.txt --jd examples/jd.txt [--json]'
   );
