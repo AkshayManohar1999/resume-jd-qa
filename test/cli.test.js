@@ -40,6 +40,18 @@ test('cli exits 2 when arguments are missing', async () => {
   assert.match(result.stderr, /Usage: resume-jd-qa/);
 });
 
+test('cli names an unknown flag and exits 2 without printing a result', async () => {
+  for (const args of [
+    ['--bogus'],
+    ['--resume', resume, '--jd', jd, '--json', '--bogus']
+  ]) {
+    const result = await run(args);
+    assert.equal(result.code, 2);
+    assert.equal(result.stdout, '');
+    assert.equal(result.stderr.trim(), 'Unknown argument: --bogus');
+  }
+});
+
 test('cli exits 1 when an input exceeds MAX_INPUT_BYTES', async () => {
   const result = await run(['--resume', resume, '--jd', jd], {
     MAX_INPUT_BYTES: '10'
